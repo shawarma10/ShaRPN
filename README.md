@@ -29,6 +29,26 @@ This is not an ordinary calculator, it uses RPN notation, although it can also u
 
 So an infix expression such as `10 + 20 * 3` would be written as `10 20 3 * +` in RPN or `+ 10 * 20 3` in prefix notation.
 
+## Command-Line Flags
+You can also evaluate a single expression directly by passing it as an argument with `-e` / `--expression` and exit afterwards:
+
+```bash
+dotnet run -- -e "10 20 3 * +"
+```
+
+Use `-p` / `--prefix` to evaluate the expression in prefix notation instead of RPN:
+
+```bash
+dotnet run -- -p -e "+ 10 * 20 3"
+```
+
+| Flag | Description |
+| --- | --- |
+| `-e`, `--expression <expression>` | Evaluate the given expression and exit |
+| `-p`, `--prefix` | Use prefix notation instead of RPN |
+
+Quote the expression so the shell passes it as a single argument. If no `-e` flag is given, ShaRPN starts in interactive mode. Flags can be given in any order.
+
 ## Operators
 Here's a full list of operators. `x` and `y` are operands taken from the stack.
 
