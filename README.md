@@ -23,3 +23,55 @@ You can also simply run it right now like this:
 ```bash
 dotnet run
 ```
+
+## Usage
+This is not an ordinary calculator, it uses RPN notation, although it can also use prefix notation through the `prefix` command.
+
+So an infix expression such as `10 + 20 * 3` would be written as `10 20 3 * +` in RPN or `+ 10 * 20 3` in prefix notation.
+
+## Operators
+Here's a full list of operators. `x` and `y` are operands taken from the stack.
+
+### Arithmetic
+- `+ x y` — addition
+- `- x y` — subtraction (`x - y`)
+- `* x y` — multiplication
+- `/ x y` — division (`x / y`)
+- `^ x y` — exponentiation (`x` raised to `y`)
+- `% x y` — modulo
+- `max x y` — larger of `x` and `y`
+- `min x y` — smaller of `x` and `y`
+
+### Mathematical functions
+- `abs x` — absolute value
+- `sqrt x` — square root
+- `square x` — square (`x * x`)
+- `log x` — natural logarithm
+- `log10 x` — base-10 logarithm
+- `exp x` — `e` raised to `x`
+- `floor x` — round down
+- `ceiling x` — round up
+- `round x` — round to the nearest integer
+- `truncate x` — drop the fractional part
+- `sin x` — sine
+- `asin x` — arcsine
+- `cos x` — cosine
+- `acos x` — arccosine
+- `tan x` — tangent
+- `atan x` — arctangent
+- `random x y` — random integer in the range `[x, y)`
+
+### Constants
+- `pi` — pushes π
+- `e` — pushes Euler's number
+- `epsilon` — pushes `double.Epsilon`
+
+### Stack and mode commands
+- `print` — prints the top of the stack
+- `show` — prints the entire stack
+- `clear` — clears the stack
+- `prefix` — switches to prefix notation
+- `postfix` — switches to postfix (RPN) notation
+- `rpn` — switches to postfix (RPN) notation
+
+Any token that isn't a command is parsed as a number and pushed onto the stack.

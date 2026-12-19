@@ -1,13 +1,50 @@
 public class CalcStack : Stack<double>
 {
     private static double Square(double x) => x * x;
-    
-    public void Add() => Push(Pop() + Pop());
-    public void Subtract() => Push(Pop() - Pop());
-    public void Multiply() => Push(Pop() * Pop());
-    public void Divide() => Push(Pop() / Pop());
-    public void Exponent() => Push(Math.Pow(Pop(), Pop()));
-    public void Modulo() => Push(Pop() % Pop());
+
+    private (double Left, double Right) PopOperands()
+    {
+        var first = Pop();
+        var second = Pop();
+        return Prefix ? (first, second) : (second, first);
+    }
+
+    public void Add()
+    {
+        var (left, right) = PopOperands();
+        Push(left + right);
+    }
+
+    public void Subtract()
+    {
+        var (left, right) = PopOperands();
+        Push(left - right);
+    }
+
+    public void Multiply()
+    {
+        var (left, right) = PopOperands();
+        Push(left * right);
+    }
+
+    public void Divide()
+    {
+        var (left, right) = PopOperands();
+        Push(left / right);
+    }
+
+    public void Exponent()
+    {
+        var (left, right) = PopOperands();
+        Push(Math.Pow(left, right));
+    }
+
+    public void Modulo()
+    {
+        var (left, right) = PopOperands();
+        Push(left % right);
+    }
+
     public void Print() => Console.WriteLine(Peek());
     public void Sqrt() => Push(Math.Sqrt(Pop()));
     public void Square() => Push(Square(Pop()));
@@ -25,12 +62,28 @@ public class CalcStack : Stack<double>
     public void Ceiling() => Push(Math.Ceiling(Pop()));
     public void Round() => Push(Math.Round(Pop()));
     public void Truncate() => Push(Math.Truncate(Pop()));
-    public void Random() => Push(new Random().NextInt64((int)Pop(), (int)Pop()));
+
+    public void Random()
+    {
+        var (left, right) = PopOperands();
+        Push(new Random().NextInt64((int)left, (int)right));
+    }
+
     public void Pi() => Push(Math.PI);
     public void E() => Push(Math.E);
     public void Epsilon() => Push(double.Epsilon);
-    public void Max() => Push(Math.Max(Pop(), Pop()));
-    public void Min() => Push(Math.Min(Pop(), Pop()));
+
+    public void Max()
+    {
+        var (left, right) = PopOperands();
+        Push(Math.Max(left, right));
+    }
+
+    public void Min()
+    {
+        var (left, right) = PopOperands();
+        Push(Math.Min(left, right));
+    }
 
     public void InterpretLine(string line)
     {
