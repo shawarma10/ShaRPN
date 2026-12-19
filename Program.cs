@@ -1,7 +1,7 @@
 ﻿var stack = new CalcStack();
 while (true)
 {
-    Console.Write("SharpRPN> ");
+    Console.Write("ShaRPN> ");
     var line = Console.ReadLine();
     if (line == "exit" || line is null) break;
     if (string.IsNullOrWhiteSpace(line)) continue;
